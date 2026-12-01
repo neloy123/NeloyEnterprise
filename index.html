@@ -1283,12 +1283,12 @@ assets/<!DOCTYPE html>
 
       <div class="pw">
         <div class="pw-panel"><div class="pw-title"><h3 id="vcTitle">Your shelf</h3><p>Design your shelf yourself in simple steps.</p></div>
-          <div class="pw-steps" id="vcSteps"><div class="pw-step open" data-step="1"><button type="button" class="head"><span class="t">1. Define exterior dimensions</span><span class="sum" id="sum1"></span><span class="chev">▲</span></button><div class="body"><div class="vc-field-row"><div class="vc-field"><label>Width</label><div style="display:flex;gap:4px"><input type="number" id="vcW" min="0" step="1" value="5" placeholder="ft"><input type="number" id="vcWi" min="0" max="11" step="1" value="0" placeholder="in"></div></div><div class="vc-field"><label>Height</label><div style="display:flex;gap:4px"><input type="number" id="vcH" min="0" step="1" value="6" placeholder="ft"><input type="number" id="vcHi" min="0" max="11" step="1" value="0" placeholder="in"></div></div><div class="vc-field"><label>Depth</label><div style="display:flex;gap:4px"><input type="number" id="vcD" min="0" step="1" value="1" placeholder="ft"><input type="number" id="vcDi" min="0" max="11" step="1" value="0" placeholder="in"></div></div></div><div class="pw-hint">Enter feet + inches.</div></div></div><div class="pw-step" data-step="2"><button type="button" class="head"><span class="t">2. Choose material</span><span class="sum" id="sum2"></span><span class="chev">▲</span></button><div class="body"><div class="vc-field"><label>Material</label><select id="vcMaterial"><option value="Melamine Board">Melamine Board 16mm</option><option value="Glass &amp; Aluminium">Glass &amp; Aluminium</option></select></div><div id="vcGlassWrap" style="margin-top:12px;display:none"><label style="font-size:.74rem">Glass type</label><select id="vcGlass"><option value="0">Clear Glass 3.5 mm</option><option value="1">Clear Glass 5 mm</option><option value="2">Colour Glass 5 mm</option><option value="3">Blue Mercury 5.5 mm</option></select><div class="pw-hint" style="margin-top:8px">Aluminium frame with glass panels.</div></div><div id="vcColorWrap" style="margin-top:10px"><label style="font-size:.74rem">Colour: <b id="vcColorName"></b></label><div class="vc-swatches" id="vcSwatches"></div></div></div></div><div class="pw-step" data-step="3"><button type="button" class="head"><span class="t">3. Columns &amp; compartments</span><span class="sum" id="sum3"></span><span class="chev">▲</span></button><div class="body"><div class="vc-field-row"><div class="vc-field"><label>Columns</label><div class="stepper"><button type="button" id="vcColMinus">−</button><span class="val" id="vcColVal">3</span><button type="button" id="vcColPlus">+</button></div></div><div class="vc-field"><label>Shelves in selected column (or all)</label><div class="stepper"><button type="button" id="vcRowMinus">−</button><span class="val" id="vcRowVal">3</span><button type="button" id="vcRowPlus">+</button></div></div></div><div class="pw-hint"><b>Drag &amp; drop:</b> drag any shelf up/down, or a vertical divider left/right, directly in the picture. Shelves snap to 1 inch.</div><div style="display:none"></div></div></div><div class="pw-step" data-step="4"><button type="button" class="head"><span class="t">4. Select doors &amp; drawers</span><span class="sum" id="sum4"></span><span class="chev">▲</span></button><div class="body"><div class="pw-hint">Click compartments in the picture (or use the buttons), then choose a type. Sliding applies to whole columns; neighbouring columns with the same sliding type join into one wide sliding door. Use <b>Open doors</b> above the picture to preview doors opening.</div><div class="pw-mini"><button type="button" id="vcAll">Select all</button><button type="button" id="vcNone">Clear selection</button></div><div class="pw-tiles"><button type="button" class="pw-tile" data-t="o"><svg id="ti_o" viewBox="0 0 34 34"></svg>Empty</button><button type="button" class="pw-tile" data-t="hbL"><svg id="ti_hbL" viewBox="0 0 34 34"></svg>Left door</button><button type="button" class="pw-tile" data-t="hbR"><svg id="ti_hbR" viewBox="0 0 34 34"></svg>Right door</button><button type="button" class="pw-tile" data-t="hbD"><svg id="ti_hbD" viewBox="0 0 34 34"></svg>Double door</button><button type="button" class="pw-tile" data-t="hgL"><svg id="ti_hgL" viewBox="0 0 34 34"></svg>Glass left</button><button type="button" class="pw-tile" data-t="hgR"><svg id="ti_hgR" viewBox="0 0 34 34"></svg>Glass right</button><button type="button" class="pw-tile" data-t="hgD"><svg id="ti_hgD" viewBox="0 0 34 34"></svg>Glass double</button><button type="button" class="pw-tile" data-t="dr"><svg id="ti_dr" viewBox="0 0 34 34"></svg>Drawer</button><button type="button" class="pw-tile" data-t="sg"><svg id="ti_sg" viewBox="0 0 34 34"></svg>Sliding glass</button><button type="button" class="pw-tile" data-t="sb"><svg id="ti_sb" viewBox="0 0 34 34"></svg>Sliding board</button></div><div class="vc-field" style="display:none"><label>Sliding sections per column</label><input type="number" id="vcSlideN" min="1" max="4" value="3"></div></div></div><div class="pw-step" data-step="5"><button type="button" class="head"><span class="t">5. Extras</span><span class="sum" id="sum5"></span><span class="chev">▲</span></button><div class="body"><label style="display:flex;gap:8px;align-items:center;font-size:.85rem;margin-bottom:12px"><input type="checkbox" id="vcBack" checked> Back panel</label><div class="vc-field" hidden style="display:none"><label>Boards override (0 = automatic)</label><input type="number" id="vcBoards" min="0" value="0"></div></div></div><div class="pw-step" data-step="6"><button type="button" class="head"><span class="t">6. Your details</span><span class="sum" id="sum6"></span><span class="chev">▲</span></button><div class="body"><div class="vc-field" style="margin-bottom:8px"><label>Name</label><input type="text" id="vcName"></div><div class="vc-field" style="margin-bottom:8px"><label>Phone</label><input type="tel" id="vcPhone"></div><div class="vc-field" style="margin-bottom:8px"><label>WhatsApp</label><input type="tel" id="vcWa"></div><div class="vc-field"><label>Location</label><input type="text" id="vcLoc"></div></div></div></div>
+          <div class="pw-steps" id="vcSteps"><div class="pw-step open" data-step="1"><button type="button" class="head"><span class="t">1. Define exterior dimensions</span><span class="sum" id="sum1"></span><span class="chev">▲</span></button><div class="body"><div class="vc-field-row"><div class="vc-field"><label>Width</label><div style="display:flex;gap:4px"><input type="number" id="vcWIn" min="0" step="1" value="60" placeholder="in"><input type="hidden" id="vcW" value="5"><input type="hidden" id="vcWi" value="0"></div></div><div class="vc-field"><label>Height</label><div style="display:flex;gap:4px"><input type="number" id="vcHIn" min="0" step="1" value="72" placeholder="in"><input type="hidden" id="vcH" value="6"><input type="hidden" id="vcHi" value="0"></div></div><div class="vc-field"><label>Depth</label><div style="display:flex;gap:4px"><input type="number" id="vcDIn" min="0" step="1" value="12" placeholder="in"><input type="hidden" id="vcD" value="1"><input type="hidden" id="vcDi" value="0"></div></div></div><div class="pw-hint">Enter feet + inches.</div></div></div><div class="pw-step" data-step="2"><button type="button" class="head"><span class="t">2. Choose material</span><span class="sum" id="sum2"></span><span class="chev">▲</span></button><div class="body"><div class="vc-field"><label>Material</label><select id="vcMaterial"><option value="Melamine Board">Melamine Board 16mm</option><option value="Glass &amp; Aluminium">Glass &amp; Aluminium</option></select></div><div id="vcGlassWrap" style="margin-top:12px;display:none"><label style="font-size:.74rem">Glass type</label><select id="vcGlass"><option value="0">Clear Glass 3.5 mm</option><option value="1">Clear Glass 5 mm</option><option value="2">Colour Glass 5 mm</option><option value="3">Blue Mercury 5.5 mm</option></select><div class="pw-hint" style="margin-top:8px">Aluminium frame with glass panels.</div></div><div id="vcColorWrap" style="margin-top:10px"><label style="font-size:.74rem">Colour: <b id="vcColorName"></b></label><div class="vc-swatches" id="vcSwatches"></div></div></div></div><div class="pw-step" data-step="3"><button type="button" class="head"><span class="t">3. Columns &amp; compartments</span><span class="sum" id="sum3"></span><span class="chev">▲</span></button><div class="body"><div class="vc-field-row"><div class="vc-field"><label>Columns</label><div class="stepper"><button type="button" id="vcColMinus">−</button><span class="val" id="vcColVal">3</span><button type="button" id="vcColPlus">+</button></div></div><div class="vc-field"><label>Shelves in selected column (or all)</label><div class="stepper"><button type="button" id="vcRowMinus">−</button><span class="val" id="vcRowVal">3</span><button type="button" id="vcRowPlus">+</button></div></div></div><div class="pw-hint"><b>Drag &amp; drop:</b> drag any shelf up/down, or a vertical divider left/right, directly in the picture. Shelves snap to 1 inch.</div><div style="display:none"></div></div></div><div class="pw-step" data-step="4"><button type="button" class="head"><span class="t">4. Select doors &amp; drawers</span><span class="sum" id="sum4"></span><span class="chev">▲</span></button><div class="body"><div class="pw-hint">Click compartments in the picture (or use the buttons), then choose a type. Sliding applies to whole columns; neighbouring columns with the same sliding type join into one wide sliding door. Use <b>Open doors</b> above the picture to preview doors opening.</div><div class="pw-mini"><button type="button" id="vcAll">Select all</button><button type="button" id="vcNone">Clear selection</button></div><div class="pw-tiles"><button type="button" class="pw-tile" data-t="o"><svg id="ti_o" viewBox="0 0 34 34"></svg>Empty</button><button type="button" class="pw-tile" data-t="hbL"><svg id="ti_hbL" viewBox="0 0 34 34"></svg>Left door</button><button type="button" class="pw-tile" data-t="hbR"><svg id="ti_hbR" viewBox="0 0 34 34"></svg>Right door</button><button type="button" class="pw-tile" data-t="hbD"><svg id="ti_hbD" viewBox="0 0 34 34"></svg>Double door</button><button type="button" class="pw-tile" data-t="hgL"><svg id="ti_hgL" viewBox="0 0 34 34"></svg>Glass left</button><button type="button" class="pw-tile" data-t="hgR"><svg id="ti_hgR" viewBox="0 0 34 34"></svg>Glass right</button><button type="button" class="pw-tile" data-t="hgD"><svg id="ti_hgD" viewBox="0 0 34 34"></svg>Glass double</button><button type="button" class="pw-tile" data-t="dr"><svg id="ti_dr" viewBox="0 0 34 34"></svg>Drawer</button><button type="button" class="pw-tile" data-t="sg"><svg id="ti_sg" viewBox="0 0 34 34"></svg>Sliding glass</button><button type="button" class="pw-tile" data-t="sb"><svg id="ti_sb" viewBox="0 0 34 34"></svg>Sliding board</button></div><div class="vc-field" style="display:none"><label>Sliding sections per column</label><input type="number" id="vcSlideN" min="1" max="4" value="3"></div></div></div><div class="pw-step" data-step="5"><button type="button" class="head"><span class="t">5. Extras</span><span class="sum" id="sum5"></span><span class="chev">▲</span></button><div class="body"><label style="display:flex;gap:8px;align-items:center;font-size:.85rem;margin-bottom:12px"><input type="checkbox" id="vcBack" checked> Back panel</label><div class="vc-field" hidden style="display:none"><label>Boards override (0 = automatic)</label><input type="number" id="vcBoards" min="0" value="0"></div></div></div><div class="pw-step" data-step="6" style="display:none !important"><button type="button" class="head"><span class="t">6. Your details</span><span class="sum" id="sum6"></span><span class="chev">▲</span></button><div class="body"><div class="vc-field" style="margin-bottom:8px"><label>Name</label><input type="text" id="vcName"></div><div class="vc-field" style="margin-bottom:8px"><label>Phone</label><input type="tel" id="vcPhone"></div><div class="vc-field" style="margin-bottom:8px"><label>WhatsApp</label><input type="tel" id="vcWa"></div><div class="vc-field"><label>Location</label><input type="text" id="vcLoc"></div></div></div></div>
           <div class="pw-price"><div class="pr"><b id="vcPrice">৳0</b><small>Estimate only — final price confirmed on WhatsApp</small></div><div class="pw-ctas"><a class="pw-cta" href="#" id="vcQuoteBtn" target="_blank" rel="noopener">Order now</a><a class="pw-cta pw-cta-wa" href="#" id="vcAskBtn" target="_blank" rel="noopener">WhatsApp</a></div></div></div>
         <div class="pw-stage"><div class="pw-tools"><button type="button" id="vcT3D" class="on">3D</button><button type="button" id="vcTFront">Front</button><button type="button" id="vcTSize">Sizing</button><button type="button" id="vcTOpen">Open doors</button><button type="button" id="vcTPrice">Price list</button><button type="button" id="vcTCut">Cutting list</button></div>
           <div class="vc-canvas" id="vcCanvas"></div><button type="button" class="pw-undo" id="vcUndo">↶ Undo</button>
           <div class="pw-extra" id="vcExtraCut"><div class="vc-break" id="vcCut"></div></div>
-          <div class="pw-extra" id="vcExtra"><div class="vc-break" id="vcBreak"></div><details class="vc-set"><summary>Pricing settings (editable)</summary><div id="vcSettings"></div></details></div></div>
+          <div class="pw-extra" id="vcExtra"><div class="vc-break" id="vcBreak"></div><details class="vc-set" style="display:none"><summary>Pricing settings (editable)</summary><div id="vcSettings"></div></details></div></div>
       </div>
     </div>
   </section>
@@ -1334,7 +1334,7 @@ assets/<!DOCTYPE html>
               <label style="display:flex;gap:8px;align-items:center;font-size:.85rem;margin-bottom:12px"><input type="checkbox" id="tcModesty" checked> Front panel under the drawer</label>
               <div class="pw-hint">Use <b>Open drawers</b> above the picture to preview the drawers and the door opening.</div>
             </div></div>
-            <div class="pw-step" data-step="5"><button type="button" class="head"><span class="t">5. Your details</span><span class="sum" id="tcs5"></span><span class="chev">▲</span></button><div class="body">
+            <div class="pw-step" data-step="5" style="display:none !important"><button type="button" class="head"><span class="t">5. Your details</span><span class="sum" id="tcs5"></span><span class="chev">▲</span></button><div class="body">
               <div class="vc-field" style="margin-bottom:8px"><label>Name</label><input type="text" id="tcName"></div>
               <div class="vc-field" style="margin-bottom:8px"><label>Phone</label><input type="tel" id="tcPhone"></div>
               <div class="vc-field" style="margin-bottom:8px"><label>WhatsApp</label><input type="tel" id="tcWa"></div>
@@ -1345,7 +1345,7 @@ assets/<!DOCTYPE html>
         <div class="pw-stage"><div class="pw-tools"><button type="button" id="tcT3D" class="on">3D</button><button type="button" id="tcTFront">Front</button><button type="button" id="tcTSize">Sizing</button><button type="button" id="tcTOpen">Open drawers</button><button type="button" id="tcTPrice">Price list</button><button type="button" id="tcTCut">Cutting list</button></div>
           <div class="vc-canvas" id="tcCanvas"></div><button type="button" class="pw-undo" id="tcUndo">↶ Undo</button>
           <div class="pw-extra" id="tcExtraCut"><div class="vc-break" id="tcCut"></div></div>
-          <div class="pw-extra" id="tcExtra"><div class="vc-break" id="tcBreak"></div><details class="vc-set"><summary>Pricing settings (editable)</summary><div id="tcSettings"></div></details></div></div>
+          <div class="pw-extra" id="tcExtra"><div class="vc-break" id="tcBreak"></div><details class="vc-set" style="display:none"><summary>Pricing settings (editable)</summary><div id="tcSettings"></div></details></div></div>
       </div>
     </div>
   </section>
@@ -1452,7 +1452,7 @@ assets/<!DOCTYPE html>
               <div class="vc-field" style="margin-bottom:12px"><label>Floating shelves between</label><div class="stepper"><button type="button" id="wsNFMinus">−</button><span class="val" id="wsNF">2</span><button type="button" id="wsNFPlus">+</button></div></div>
               <div class="pw-hint"><b>Drag &amp; drop:</b> drag any shelf or divider up or down in the picture. They snap to 1 inch.</div>
             </div></div>
-            <div class="pw-step" data-step="4"><button type="button" class="head"><span class="t">4. Your details</span><span class="sum" id="wss4"></span><span class="chev">▲</span></button><div class="body">
+            <div class="pw-step" data-step="4" style="display:none !important"><button type="button" class="head"><span class="t">4. Your details</span><span class="sum" id="wss4"></span><span class="chev">▲</span></button><div class="body">
               <div class="vc-field" style="margin-bottom:8px"><label>Name</label><input type="text" id="wsName"></div>
               <div class="vc-field" style="margin-bottom:8px"><label>Phone</label><input type="tel" id="wsPhone"></div>
               <div class="vc-field" style="margin-bottom:8px"><label>WhatsApp</label><input type="tel" id="wsWa"></div>
@@ -1463,7 +1463,7 @@ assets/<!DOCTYPE html>
         <div class="pw-stage"><div class="pw-tools"><button type="button" id="wsT3D" class="on">3D</button><button type="button" id="wsTFront">Front</button><button type="button" id="wsTSize">Sizing</button><button type="button" id="wsTPrice">Price list</button><button type="button" id="wsTCut">Cutting list</button></div>
           <div class="vc-canvas" id="wsCanvas"></div><button type="button" class="pw-undo" id="wsUndo">↶ Undo</button>
           <div class="pw-extra" id="wsExtraCut"><div class="vc-break" id="wsCut"></div></div>
-          <div class="pw-extra" id="wsExtra"><div class="vc-break" id="wsBreak"></div><details class="vc-set"><summary>Pricing settings (editable)</summary><div id="wsSettings"></div></details></div></div>
+          <div class="pw-extra" id="wsExtra"><div class="vc-break" id="wsBreak"></div><details class="vc-set" style="display:none"><summary>Pricing settings (editable)</summary><div id="wsSettings"></div></details></div></div>
       </div>
     </div>
   </section>
@@ -1530,7 +1530,7 @@ assets/<!DOCTYPE html>
             </div></div>
             <div class="pw-step" data-step="3"><button type="button" class="head"><span class="t">3. Counter base (board)</span><span class="sum" id="scs3"></span><span class="chev">▲</span></button><div class="body"><div class="sc-sec" id="scSec0"></div></div></div>
             <div class="pw-step" data-step="4"><button type="button" class="head"><span class="t">4. Display case (glass &amp; aluminium)</span><span class="sum" id="scs4"></span><span class="chev">▲</span></button><div class="body"><div class="sc-sec" id="scSec1"></div></div></div>
-            <div class="pw-step" data-step="5"><button type="button" class="head"><span class="t">5. Your details</span><span class="sum" id="scs5"></span><span class="chev">▲</span></button><div class="body">
+            <div class="pw-step" data-step="5" style="display:none !important"><button type="button" class="head"><span class="t">5. Your details</span><span class="sum" id="scs5"></span><span class="chev">▲</span></button><div class="body">
               <div class="vc-field" style="margin-bottom:8px"><label>Name</label><input type="text" id="scName"></div>
               <div class="vc-field" style="margin-bottom:8px"><label>Phone</label><input type="tel" id="scPhone"></div>
               <div class="vc-field" style="margin-bottom:8px"><label>WhatsApp</label><input type="tel" id="scWa"></div>
@@ -1542,7 +1542,7 @@ assets/<!DOCTYPE html>
           <div class="vc-canvas" id="scCanvas"></div>
 <div id="scPick" class="pw-hint" style="display:none;margin-top:10px;background:#fff;border-radius:12px;padding:12px"></div>
           <div class="pw-extra" id="scExtraCut"><div class="vc-break" id="scCut"></div></div>
-          <div class="pw-extra" id="scExtra"><div class="vc-break" id="scBreak"></div><details class="vc-set"><summary>Pricing settings (editable)</summary><div id="scSettings"></div></details></div></div>
+          <div class="pw-extra" id="scExtra"><div class="vc-break" id="scBreak"></div><details class="vc-set" style="display:none"><summary>Pricing settings (editable)</summary><div id="scSettings"></div></details></div></div>
       </div>
     </div>
   </section>
@@ -2057,7 +2057,7 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
     var list = document.getElementById("cfgSpecList");
     list.style.display = "";
     list.innerHTML = '<li>Product: '+product+'</li><li>Size: '+w+' ft × '+h+' ft</li><li>Aluminium: '+material+'</li><li>Glass: '+thickness+'</li><li>Colour: '+color+'</li><li><b>Estimated total: '+money(price)+'</b></li>';
-    document.getElementById("cfgs1").textContent = product+" · "+w+" × "+h+" ft";
+    document.getElementById("cfgs1").textContent = product+" · "+Math.round(w*12)+" × "+Math.round(h*12)+" in";
     document.getElementById("cfgs2").textContent = thickness.replace(/\s*\(.*\)/,"")+" · "+color;
 
     var msg = "Hi Neloy Enterprise, I'd like a quote:\n"
@@ -2204,7 +2204,7 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
 
   /* ---------------- Cabinet configurator (Pickawood-style, drag & drop) ----------------
    REAL PRICES: edit the `pricing` object below. null = "Price not configured". */
-  var pricing = { boardPerPiece:1700, fittingPerBoard:1000, glassPerSqFt:null, eChannelPerFt:150, drawerEach:null, hingedDoorEach:null, shelfEach:null, backPerSqFt:null, ssTotal:null, labour:null, other:null };
+  var pricing = { boardPerPiece:1700, fittingPerBoard:1000, glassPerSqFt:null, eChannelPerFt:150, drawerEach:null, hingedDoorEach:null, shelfEach:null, backPerSqFt:null, ssTotal:null, ssPerFt:20, labour:null, other:null };
   var PLAB = [["boardPerPiece","Board price (৳ / board)"],["fittingPerBoard","Fitting (৳ / board)"],["glassPerSqFt","Glass (৳ / sq ft)"],["eChannelPerFt","E-channel (৳ / ft)"],["drawerEach","Drawer (৳ each)"],["hingedDoorEach","Hinged door hardware (৳ each)"],["shelfEach","Shelf accessories (৳ each)"],["backPerSqFt","Back panel (৳ / sq ft)"],["ssTotal","SS / metal fittings (৳ total)"],["labour","Labour (৳ total)"],["other","Other materials (৳ total)"]];
   var VC_GLASS = [ {n:"Clear Glass 3.5 mm",rate:GLASS_RATES["Clear Glass 3.5mm"]}, {n:"Clear Glass 5 mm",rate:GLASS_RATES["Clear Glass 5mm"]}, {n:"Colour Glass 5 mm",rate:null}, {n:"Blue Mercury 5.5 mm",rate:GLASS_RATES["Reflective Blue Mercury 5.5mm"]} ];
   var VC_COLORS = [["White","#f2f2ee"],["Red","#6b0f22"],["Green","#2e6a47"],["Navy Blue","#1f2e57"],["Wood","#b98552"],["Coffee","#5b3b2a"]];
@@ -2289,11 +2289,11 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
     return s;
   }
   /* sliding door like a sliding window: top and bottom rails, two panels on two tracks (one overlaps the other), handles */
-  function slideSvg(x,y,w,h,glass,color,dk){
-    var r=4, pw=w*0.56, fill=glass?"url(#vcGl)":vcShade(color,16), st=glass?"#8d9aa2":dk, s='';
+  function slideSvg(x,y,w,h,glass,color,dk,t){
+    var r=4, pw=w*0.56, t=t||0, fill=glass?"url(#vcGl)":vcShade(color,16), st=glass?"#8d9aa2":dk, s='';
     s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+r+'" fill="'+dk+'"/>';
     s+='<rect x="'+x+'" y="'+(y+h-r)+'" width="'+w+'" height="'+r+'" fill="'+dk+'"/>';
-    var ay=y+r+2, ah=h-2*r-4, ax=x+2, bx=x+w-pw, bw=pw-2;
+    var ay=y+r+2, ah=h-2*r-4, ax=x+2, bx=(x+w-pw)-t*(w-pw), bw=pw-2;
     s+='<rect x="'+ax+'" y="'+ay+'" width="'+(pw-2)+'" height="'+ah+'" fill="'+fill+'" stroke="'+st+'" stroke-width="2"/>';
     s+='<rect x="'+bx+'" y="'+ay+'" width="'+bw+'" height="'+ah+'" fill="'+fill+'" stroke="'+st+'" stroke-width="2"/>';
     s+='<rect x="'+(ax+pw-16)+'" y="'+(y+h/2-14)+'" width="3" height="28" fill="'+dk+'"/>';
@@ -2337,7 +2337,7 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
       if(c<n-1) ctl+='<rect class="dv" data-dv="'+(c+1)+'" x="'+(ax-t-5)+'" y="'+y0+'" width="'+(t+10)+'" height="'+sh+'" fill="transparent" style="cursor:ew-resize"><title>Drag left / right</title></rect>';
     });
     o+=fronts;
-    Object.keys(slR).forEach(function(id){ var R=slR[id]; o+=slideSvg(R.x0,R.y0,R.x1-R.x0,R.y1-R.y0,R.g,color,dk); });
+    Object.keys(slR).forEach(function(id){ var R=slR[id]; o+=slideSvg(R.x0,R.y0,R.x1-R.x0,R.y1-R.y0,R.g,color,dk,openT); });
     sgroups().forEach(function(g){
       var gx=colX[g.a]-t*0.4, gw=colX[g.b]+colW[g.b]-gx+t*0.4, sy=y0+t, sH=ih, N=k.N, gl=g.t==="sg", lw=N>1?gw/N*1.12:gw;
       o+='<rect style="pointer-events:none" x="'+gx+'" y="'+sy+'" width="'+gw+'" height="'+sH+'" fill="rgba(0,0,0,.08)"/>';
@@ -2356,18 +2356,6 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
   function vcDraw(k,color){ if(vcMode3d){ vc3dDraw(k,color); } else { vcDraw2D(k,color); } }
   function animOpen(){ var d=openTarget-openT; if(Math.abs(d)<0.01){ openT=openTarget; } else { openT+=d*0.2; requestAnimationFrame(animOpen); } if(lastK) vcDraw(lastK,lastC); }
 
-  function vcCellClick(c, i) {
-    var type = cols[c].fr[i];
-    var typeLabel = FR[type] || "Unknown";
-    var newType = prompt("Configuration for Column " + (c+1) + ", Slot " + (i+1) + ":\n\nCurrent: " + typeLabel + "\n\nChoose new type:\no - Empty\ndr - Drawer\nhbL - Left board door\nhbR - Right board door\nhbD - Double board door\nhgL - Left glass door\nhgR - Right glass door\nhgD - Double glass door", type);
-
-    if (newType !== null && FR[newType]) {
-      cols[c].fr[i] = newType; if(cols[c].dg) cols[c].dg[i] = null;
-      vcUpdate();
-    } else if (newType !== null) {
-      alert("Invalid type selected. Please use the codes provided (e.g., 'dr' for Drawer).");
-    }
-  }
 
   function vcUpdate(){
     // AUTO-SAVE: Save current design to localStorage
@@ -2392,29 +2380,29 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
     if(k.ga){
       var grate=(gl.rate!=null)?gl.rate:pricing.glassPerSqFt;
       add("Glass — "+gl.n,k.glassTotal.toFixed(1)+" sq ft"+(grate!=null?" × "+money(grate):""),k.glassTotal,grate);
-      add("Aluminium frame",k.alu.toFixed(1)+" ft × "+money(ALU_RATE_PER_FT),k.alu,ALU_RATE_PER_FT);
+      add("Aluminium frame",Math.round(k.alu*12)+" in × "+money(ALU_RATE_PER_FT),k.alu,ALU_RATE_PER_FT);
     } else {
       add("Board",k.boards+" board"+(k.boards>1?"s":"")+" × "+money(pricing.boardPerPiece||0)+(ov?"":" (auto: parts ≈ "+k.area.toFixed(0)+" sq ft ÷ 32)"),k.boards,pricing.boardPerPiece);
       add("Fitting",k.boards+" × "+money(pricing.fittingPerBoard||0)+" per board",k.boards,pricing.fittingPerBoard);
     }
-    if(k.glass>0) add("Glass",k.glass.toFixed(1)+" sq ft",k.glass,pricing.glassPerSqFt);
-    if(k.ech>0) add("E-channel (sliding doors)",k.ech.toFixed(1)+" ft",k.ech,pricing.eChannelPerFt);
+    if(k.glass>0) add("Glass — "+gl.n,k.glass.toFixed(1)+" sq ft",k.glass,(gl.rate!=null?gl.rate:pricing.glassPerSqFt));
+    if(k.ech>0) add("E-channel (sliding doors)",Math.round(k.ech*12)+" in",k.ech,pricing.eChannelPerFt);
     if(k.drawers>0) add("Drawers",k.drawers+" pcs",k.drawers,pricing.drawerEach);
     if(k.hinged>0) add("Hinged door hardware",k.hinged+" doors",k.hinged,pricing.hingedDoorEach);
-    if(k.shelves>0) add("Shelf accessories",k.shelves+" shelves",k.shelves,pricing.shelfEach);
+    if(k.shelves>0) add("Shelf screws",(k.shelves*2)+" joints × 3 screws",k.shelves*6,2);
     if(k.back>0){ var vbm = backPick("vcBackMat"); add("Back panel ("+vbm.n+")", k.back.toFixed(1)+" sq ft", k.back, vbm.rate); }
-    add("SS / metal fittings","lump sum",1,pricing.ssTotal); add("Labour","lump sum",1,pricing.labour); add("Other materials","lump sum",1,pricing.other);
+    add("SS / metal fittings","30 ft × ৳20",30,pricing.ssPerFt); add("Other materials","lump sum",1,pricing.other);
     rows.push('<div class="tot"><span>Estimated total'+(missing?" (incomplete: "+missing+" price"+(missing>1?"s":"")+" not configured)":"")+'</span><span>'+money(Math.round(total))+'</span></div>');
     $("vcBreak").innerHTML=rows.join("");
     $("vcPrice").textContent=money(Math.round(total))+(missing?"+":"");
-    $("sum1").textContent=k.W.toFixed(1)+" × "+k.H.toFixed(1)+" × "+k.D.toFixed(1)+" ft"; $("sum2").textContent=isMel?("Melamine Board 16mm · "+VC_COLORS[vcColor][0]):("Glass & Aluminium · "+gl.n);
-    $("sum3").textContent=cols.length+" col · "+k.shelves+" shelves"; $("sum4").textContent=k.fronts+" fronts"; $("sum5").textContent=k.ga?(k.alu.toFixed(0)+" ft frame"):(k.boards+" boards");
+    $("sum1").textContent=Math.round(k.W*12)+" × "+Math.round(k.H*12)+" × "+Math.round(k.D*12)+" in"; $("sum2").textContent=isMel?("Melamine Board 16mm · "+VC_COLORS[vcColor][0]):("Glass & Aluminium · "+gl.n);
+    $("sum3").textContent=cols.length+" col · "+k.shelves+" shelves"; $("sum4").textContent=k.fronts+" fronts"; $("sum5").textContent=k.ga?(Math.round(k.alu*12)+" in frame"):(k.boards+" boards");
     var cnt={}; cols.forEach(function(col){ if(col.sl) cnt[col.sl]=(cnt[col.sl]||0)+1; else col.fr.forEach(function(t){ if(t!=="o") cnt[t]=(cnt[t]||0)+1; }); });
     var fr=Object.keys(cnt).map(function(x){ return "  "+FR[x]+": "+cnt[x]+(isSl(x)?" column(s)":""); }).join("\n")||"  All open";
     var lay=cols.map(function(c,i){ return "  Col "+(i+1)+" ("+(wf[i]*k.W).toFixed(2)+"ft): "+(c.sh.length+1)+" compartments"; }).join("\n");
     var totalComponents = Object.values(cnt).reduce((a, b) => a + b, 0);
-    var msg="PRODUCTION ORDER - NELOY ENTERPRISE\n==========================\nSUMMARY:\nTotal Components: "+totalComponents+"\nOverall Size: "+k.W.toFixed(2)+"ft (W) x "+k.H.toFixed(2)+"ft (H) x "+k.D.toFixed(2)+"ft (D)\nMaterial: "+matLabel+(isMel?", "+VC_COLORS[vcColor][0]:"")+"\n\nDETAILED LAYOUT:\n"+lay+(k.ga?"\nAluminium frame: "+k.alu.toFixed(1)+" ft\nGlass: "+k.glassTotal.toFixed(1)+" sq ft":"\nBoards: "+k.boards)+"\n\nFITTINGS:\n"+fr
-      +(k.ech>0?"\nE-channel: "+k.ech.toFixed(1)+" ft ("+k.N+" sections)":"")+(k.glass>0?"\nGlass: "+k.glass.toFixed(1)+" sq ft":"")
+    var msg="PRODUCTION ORDER - NELOY ENTERPRISE\n==========================\nSUMMARY:\nTotal Components: "+totalComponents+"\nOverall Size: "+k.W.toFixed(2)+"ft (W) x "+k.H.toFixed(2)+"ft (H) x "+k.D.toFixed(2)+"ft (D)\nMaterial: "+matLabel+(isMel?", "+VC_COLORS[vcColor][0]:"")+"\n\nDETAILED LAYOUT:\n"+lay+(k.ga?"\nAluminium frame: "+Math.round(k.alu*12)+" in\nGlass: "+k.glassTotal.toFixed(1)+" sq ft":"\nBoards: "+k.boards)+"\n\nFITTINGS:\n"+fr
+      +(k.ech>0?"\nE-channel: "+Math.round(k.ech*12)+" in ("+k.N+" sections)":"")+(k.glass>0?"\nGlass: "+k.glass.toFixed(1)+" sq ft":"")
       +"\n\nESTIMATE: "+money(Math.round(total))+(missing?" (incomplete, some prices pending)":"")
       +"\n\nCLIENT INFO:\nName: "+$("vcName").value+"\nPhone: "+$("vcPhone").value+"\nWhatsApp: "+$("vcWa").value+"\nLocation: "+$("vcLoc").value;
     $("vcQuoteBtn").href=waLink(msg.replace("inquiry:","order request:")); $("vcAskBtn").href=waLink(msg.replace("inquiry:","question:")); $("vcCut").innerHTML=cutHtml(vcParts(k),k.ga?null:k.boards,"in");
@@ -2444,7 +2432,7 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
     if(saved && key === 'bookshelf'){ // Only auto-load if they are on the default/bookshelf view
       try {
         var s = JSON.parse(saved);
-        $("vcW").value=s.W; $("vcWi").value=s.Wi; $("vcH").value=s.H; $("vcHi").value=s.Hi; $("vcD").value=s.D; $("vcDi").value=s.Di;
+        $("vcW").value=s.W; $("vcWi").value=s.Wi; $("vcH").value=s.H; $("vcHi").value=s.Hi; $("vcD").value=s.D; $("vcDi").value=s.Di; pushIn();
         $("vcMaterial").value=s.mat; $("vcGlass").value=s.gl; vcColor=s.col; $("vcBack").checked=s.back; $("vcSlideN").value=s.slide;
         cols=s.cols; wf=s.wf;
         sel={}; hist=[]; openT=0; openTarget=0; $("vcTOpen").classList.remove("on"); $("vcTOpen").textContent="Open doors";
@@ -2454,7 +2442,7 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
     }
 
     var P=VC_PRESETS[key]||VC_PRESETS.bookshelf;
-    $("vcW").value=P.w[0]; $("vcWi").value=P.w[1]; $("vcH").value=P.h[0]; $("vcHi").value=P.h[1]; $("vcD").value=P.d[0]; $("vcDi").value=P.d[1];
+    $("vcW").value=P.w[0]; $("vcWi").value=P.w[1]; $("vcH").value=P.h[0]; $("vcHi").value=P.h[1]; $("vcD").value=P.d[0]; $("vcDi").value=P.d[1]; pushIn();
     $("vcMaterial").value=(P.mat==="Glass"||P.mat==="Mirror")?"Glass & Aluminium":"Melamine Board"; $("vcGlass").value="1"; vcColor=P.color; $("vcBack").checked=P.back; $("vcSlideN").value=P.n; $("vcBoards").value=0;
     cols=JSON.parse(JSON.stringify(P.cols)); wf=P.wf?P.wf.slice():cols.map(function(){return 1/cols.length;});
     sel={}; hist=[]; openT=0; openTarget=0; $("vcTOpen").classList.remove("on"); $("vcTOpen").textContent="Open doors";
@@ -2463,7 +2451,6 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
 
   function vcOpenStep(n){ document.querySelectorAll("#vcSteps .pw-step").forEach(function(s){ s.classList.toggle("open",parseInt(s.dataset.step,10)===n); }); }
   document.querySelectorAll("#vcSteps .pw-step .head").forEach(function(hd){ hd.addEventListener("click",function(){ var st=hd.closest(".pw-step"); vcOpenStep(st.classList.contains("open")?-1:parseInt(st.dataset.step,10)); }); });
-  window.vcCellClick = vcCellClick; /* inline onclick in the drawing needs a global */
   function applyType(t){
     var keys=Object.keys(sel); if(!keys.length) return; snap();
     var doorId = isSl(t) ? ("door"+Date.now()+"_"+Math.floor(Math.random()*1e6)) : null; /* all selected = one door */
@@ -2518,6 +2505,9 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
   $("vcTFront").addEventListener("click",function(){ showDim=false; this.classList.add("on"); $("vcTSize").classList.remove("on"); vcUpdate(); });
   $("vcTOpen").addEventListener("click",function(){ openTarget=openTarget?0:1; this.classList.toggle("on",!!openTarget); this.textContent=openTarget?"Close doors":"Open doors"; animOpen(); });
   $("vcTPrice").addEventListener("click",function(){ this.classList.toggle("on"); $("vcExtra").classList.toggle("on"); });
+  function pushIn(){ ["W","H","D"].forEach(function(k){ var e=$("vc"+k+"In"); if(!e) return; e.value=(parseInt($("vc"+k).value,10)||0)*12+(parseInt($("vc"+k+"i").value,10)||0); }); }
+  ["W","H","D"].forEach(function(k){ var e=$("vc"+k+"In"); if(!e) return; e.addEventListener("input", function(){ var v=Math.max(0,parseInt(e.value,10)||0); $("vc"+k).value=Math.floor(v/12); $("vc"+k+"i").value=v%12; vcUpdate(); }); });
+  pushIn();
   addBackSel("vcBack","vcBackMat"); addBackSel("tcHBack","tcBackMat");
   ["vcH","vcHi","vcW","vcWi","vcD","vcDi","vcMaterial","vcGlass","vcBoards","vcBack","vcSlideN","vcName","vcPhone","vcWa","vcLoc"].forEach(function(id){ $(id).addEventListener("input",vcUpdate); $(id).addEventListener("change",vcUpdate); });
   VC_COLORS.forEach(function(c,i){ var b=document.createElement("button"); b.type="button"; b.className="sw"; b.title=c[0]; b.style.background=c[1]; b.addEventListener("click",function(){ vcColor=i; vcUpdate(); }); $("vcSwatches").appendChild(b); });
@@ -2637,7 +2627,7 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
     if(k.hinged > 0) add("Hinged door hardware", k.hinged+" door", k.hinged, pricing.hingedDoorEach);
     if(k.shelves > 0) add("Shelf accessories", k.shelves+" shelf", k.shelves, pricing.shelfEach);
     if(k.back > 0){ var tbm = backPick("tcBackMat"); add("Back panel ("+tbm.n+")", k.back.toFixed(1)+" sq ft", k.back, tbm.rate); }
-    add("SS / metal fittings","lump sum",1,pricing.ssTotal); add("Labour","lump sum",1,pricing.labour); add("Other materials","lump sum",1,pricing.other);
+    add("SS / metal fittings","30 ft × ৳20",30,pricing.ssPerFt); add("Other materials","lump sum",1,pricing.other);
     rows.push('<div class="tot"><span>Estimated total'+(missing?" (incomplete: "+missing+" price"+(missing>1?"s":"")+" not configured)":"")+'</span><span>'+money(Math.round(total))+'</span></div>');
     $("tcBreak").innerHTML = rows.join("");
     $("tcPrice").textContent = money(Math.round(total)) + (missing ? "+" : "");
@@ -2799,7 +2789,7 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
     add("Board", k.boards+" board"+(k.boards>1?"s":"")+" × "+money(pricing.boardPerPiece||0)+" (parts ≈ "+k.area.toFixed(0)+" sq ft ÷ 32)", k.boards, pricing.boardPerPiece);
     add("Fitting", k.boards+" × "+money(pricing.fittingPerBoard||0)+" per board", k.boards, pricing.fittingPerBoard);
     if(k.nf > 0) add("Shelf accessories", k.nf+(k.nf>1?" floating shelves":" floating shelf"), k.nf, pricing.shelfEach);
-    add("SS / metal fittings","lump sum",1,pricing.ssTotal); add("Labour","lump sum",1,pricing.labour); add("Other materials","lump sum",1,pricing.other);
+    add("SS / metal fittings","30 ft × ৳20",30,pricing.ssPerFt); add("Other materials","lump sum",1,pricing.other);
     rows.push('<div class="tot"><span>Estimated total'+(missing?" (incomplete: "+missing+" price"+(missing>1?"s":"")+" not configured)":"")+'</span><span>'+money(Math.round(total))+'</span></div>');
     $("wsBreak").innerHTML = rows.join("");
     $("wsPrice").textContent = money(Math.round(total)) + (missing ? "+" : "");
@@ -3010,7 +3000,7 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
     var msg = 'Hello Neloy Enterprise, PVC ceiling {X}. Room: '+w+' ft × '+l+' ft; Ceiling area: '+area.toFixed(2)+' sq ft; PVC boards: '+boards+' pcs; Main Tee: '+main+' pcs; Cross Tee: '+cross+' pcs; Wall Angle: '+angle+' pcs; Estimate: '+money(total)+'. Please confirm final material quantities and price.';
     document.getElementById("ceilQuote").href = waLink(msg.replace("{X}","order request"));
     document.getElementById("ceilAsk").href = waLink(msg.replace("{X}","question"));
-    document.getElementById("ceils1").textContent = w+" × "+l+" ft";
+    document.getElementById("ceils1").textContent = Math.round(w*12)+" × "+Math.round(l*12)+" in";
     document.getElementById("ceils2").textContent = boards+" boards";
     document.getElementById("ceils3").textContent = money(total);
     ceilDraw(w,l,area);
@@ -3104,7 +3094,8 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
     Object.keys(slG).forEach(function(id){
       var g = slG[id], mx = (g.x0+g.x1)/2, slm = (ga || g.g) ? "g" : "d", fz0 = hz-0.035, fz1 = hz;
       box(g.x0+0.008, mx+0.02, g.yB+0.008, g.yT-0.008, fz0+0.02, fz1+0.02, slm);
-      box(mx-0.02, g.x1-0.008, g.yB+0.008, g.yT-0.008, fz0-0.02, fz1-0.02, slm);
+      var sh = openT*((g.x1-g.x0)/2);
+      box(mx-0.02-sh, g.x1-0.008-sh, g.yB+0.008, g.yT-0.008, fz0-0.02, fz1-0.02, slm);
     });
     sgroups().forEach(function(g){
       var gx = cl[g.a][0]-t*0.4, gw = cl[g.b][1]-gx+t*0.4, N = k.N, gl = ga || g.t === "sg", lw = N>1 ? gw/N*1.12 : gw;
@@ -3331,7 +3322,7 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
     if(!cfgMode3d){ cfgDraw2D(); return; }
     var $$ = function(i){ return document.getElementById(i); };
     var prod = $$("cfgProduct").value, w = Math.min(14,Math.max(1,parseFloat($$("cfgWidth").value)||4)), h = Math.min(10,Math.max(1,parseFloat($$("cfgHeight").value)||5));
-    r3dDraw({canvas:"cfgPreview", svgId:"cfgSvg3", boxes:cfg3dBoxes(), W:w, H:h, D:0.6, color:"#c4c8cc", yaw:cfgYaw, open:0, floor:true, wood:false, dim:(w+" ft wide × "+h+" ft high")});
+    r3dDraw({canvas:"cfgPreview", svgId:"cfgSvg3", boxes:cfg3dBoxes(), W:w, H:h, D:0.6, color:"#c4c8cc", yaw:cfgYaw, open:0, floor:true, wood:false, dim:(Math.round(w*12)+" in wide × "+Math.round(h*12)+" in high")});
     $$("cfgPrevLabel").textContent = prod+" · "+$$("cfgMaterial").value+" · "+$$("cfgColor").value;
     $$("cfgOpenBtn").style.display = (prod==="Sliding Window"||prod==="Sliding Door") ? "" : "none";
   }
@@ -3358,7 +3349,7 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
     for(var j2=0;j2<=nz;j2++){ var tz = Math.min(z0+j2*2,dl/2); box(x0,dw/2,yc-0.1,yc-tt,tz-0.03,tz+0.03,"a"); }
     box(x0-0.08,dw/2+0.08,yc-0.2,yc,z0-0.08,z0,"a"); box(x0-0.08,dw/2+0.08,yc-0.2,yc,dl/2,dl/2+0.08,"a");
     box(x0-0.08,x0,yc-0.2,yc,z0,dl/2,"a"); box(dw/2,dw/2+0.08,yc-0.2,yc,z0,dl/2,"a");
-    r3dDraw({canvas:"ceilCanvas", svgId:"ceilSvg3", boxes:B, W:dw*0.72, H:2, D:dl*0.72, lift:48, color:"#f4f4f1", yaw:(ceilMode3d ? ceilYaw : 0), pitch:(ceilMode3d ? -0.5 : -1.5), open:0, floor:false, wood:false, dim:(w+" ft × "+l+" ft · "+area.toFixed(0)+" sq ft")});
+    r3dDraw({canvas:"ceilCanvas", svgId:"ceilSvg3", boxes:B, W:dw*0.72, H:2, D:dl*0.72, lift:48, color:"#f4f4f1", yaw:(ceilMode3d ? ceilYaw : 0), pitch:(ceilMode3d ? -0.5 : -1.5), open:0, floor:false, wood:false, dim:(Math.round(w*12)+" in × "+Math.round(l*12)+" in · "+area.toFixed(0)+" sq ft")});
   }
   function ceilToolsUI(){ document.getElementById("ceilT3D").classList.toggle("on",ceilMode3d); document.getElementById("ceilTPlan").classList.toggle("on",!ceilMode3d); }
   function ceilRedraw(){ updateCeilingEstimate(); }
@@ -3584,13 +3575,13 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
     add("Fitting", k.boards+" × "+money(pricing.fittingPerBoard||0)+" per board", k.boards, pricing.fittingPerBoard);
     var grate = (gl.rate != null) ? gl.rate : pricing.glassPerSqFt;
     add("Glass — "+gl.n, an.glassArea.toFixed(1)+" sq ft"+(grate!=null ? " × "+money(grate) : ""), an.glassArea, grate);
-    var scProfRate = SC_PROFILE_RATE[$("scProfile").value] || 130; add("Aluminium frame ("+$("scProfile").value+")", an.alu.toFixed(1)+" ft × "+money(scProfRate), an.alu, scProfRate);
+    var scProfRate = SC_PROFILE_RATE[$("scProfile").value] || 130; add("Aluminium frame ("+$("scProfile").value+")", Math.round(an.alu*12)+" in × "+money(scProfRate), an.alu, scProfRate);
     var bm = BACK_MATS[$("scBackMat").value] || BACK_MATS.mel16, bArea = scBackArea(k);
     if(bArea > 0) add("Back panel ("+bm.n+")", bArea.toFixed(1)+" sq ft", bArea, bm.rate);
     if(an.drawers > 0) add("Drawers", an.drawers+" pcs", an.drawers, pricing.drawerEach);
     if(an.doors > 0) add("Hinged door hardware", an.doors+" door"+(an.doors>1?"s":""), an.doors, pricing.hingedDoorEach);
-    if(an.leaves > 0) add("Sliding door track", k.track.toFixed(1)+" ft ("+an.leaves+" glass leaves)", k.track, pricing.eChannelPerFt);
-    add("SS / metal fittings","lump sum",1,pricing.ssTotal); add("Labour","lump sum",1,pricing.labour); add("Other materials","lump sum",1,pricing.other);
+    if(an.leaves > 0) add("Sliding door track", Math.round(k.track*12)+" in ("+an.leaves+" glass leaves)", k.track, pricing.eChannelPerFt);
+    add("SS / metal fittings","30 ft × ৳20",30,pricing.ssPerFt); add("Other materials","lump sum",1,pricing.other);
     rows.push('<div class="tot"><span>Estimated total'+(missing?" (incomplete: "+missing+" price"+(missing>1?"s":"")+" not configured)":"")+'</span><span>'+money(Math.round(total))+'</span></div>');
     $("scBreak").innerHTML = "";
     var P = an.board.map(function(p){ return {q:p.q,n:p.n,a:p.a,b:p.b}; }).concat(an.glass.map(function(p){ return {q:p.q,n:p.n+" (glass)",a:p.a,b:p.b}; })).concat([{q:1,n:"Aluminium frame profile (total length)",a:an.alu*12}]);
@@ -3604,7 +3595,7 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
     var msg = "Hi Neloy Enterprise, shop counter inquiry:\nSize: "+scFmt(k.d.L)+" (length) x "+scFmt(k.d.D)+" (depth) x "+scFmt(k.d.Hb)+" (counter height) + "+scFmt(k.d.Hd)+" display case"
       +"\nCounter base: "+scSecText(SC_SEC[0])+"\nDisplay case: "+scSecText(SC_SEC[1])
       +"\nCounter: melamine board 16mm, "+VC_COLORS[scBodyC][0]+"; frame: aluminium "+$("scProfile").value+", "+$("scFrame").value+"; glass: "+gl.n+"; back: "+(BACK_MATS[$("scBackMat").value]||BACK_MATS.mel16).n+scColourText()
-      +"\nBoards: "+k.boards+"; glass: "+an.glassArea.toFixed(1)+" sq ft; aluminium: "+an.alu.toFixed(1)+" ft; drawers: "+an.drawers+"; doors: "+an.doors
+      +"\nBoards: "+k.boards+"; glass: "+an.glassArea.toFixed(1)+" sq ft; aluminium: "+Math.round(an.alu*12)+" in; drawers: "+an.drawers+"; doors: "+an.doors
       +"\nEstimate: "+money(Math.round(total))+(missing?" (incomplete, some prices pending)":"")
       +"\nName: "+$("scName").value+"\nPhone: "+$("scPhone").value+"\nWhatsApp: "+$("scWa").value+"\nLocation: "+$("scLoc").value;
     $("scQuoteBtn").href = waLink(msg.replace("inquiry:","order request:")); $("scAskBtn").href = waLink(msg.replace("inquiry:","question:"));
@@ -4034,6 +4025,16 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
 
 
 
-<div id="buildBadge" style="position:fixed;bottom:8px;right:8px;z-index:99999;background:#1D3324;color:#fff;font:12px/1.2 sans-serif;padding:6px 10px;border-radius:6px;opacity:.85">Build: 01 Dec 2026 09:52 (v7)</div>
+
+
+
+
+
+
+
+
+
+
+<div id="buildBadge" style="position:fixed;bottom:8px;right:8px;z-index:99999;background:#1D3324;color:#fff;font:12px/1.2 sans-serif;padding:6px 10px;border-radius:6px;opacity:.85">Build: 01 Dec 2026 10:27 (v16)</div>
 </body>
 </html>
