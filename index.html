@@ -1280,6 +1280,24 @@
     .lang-sw button{ padding:6px 7px; font-size:.7rem; }
   }
 
+  /* ---------- 10. বাংলা: same layout as English, no overflow or re-flow ---------- */
+  .lang-bn body.is-home .hero h1.hero-title-single{
+    white-space:normal;
+    text-wrap:balance;
+    font-size:min(3rem, 3.4vw) !important;
+    line-height:1.28 !important;
+    letter-spacing:0 !important;
+  }
+  @media (max-width:940px){
+    .lang-bn body.is-home .hero h1.hero-title-single{ font-size:min(2.9rem, 6.4vw) !important; }
+  }
+  /* Long Bengali nav labels: tighten spacing on mid-size screens so the header never wraps */
+  @media (min-width:881px) and (max-width:1240px){
+    .lang-bn nav.links{ gap:2px; }
+    .lang-bn nav.links button.navlink{ padding-left:8px; padding-right:8px; font-size:.88rem; }
+  }
+  .lang-bn .shop-focus-title, .lang-bn .shop-count, .lang-bn .chip{ letter-spacing:0; }
+
 </style>
 </head>
 <body>
@@ -2073,6 +2091,7 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
         b.firstChild.src = im || "";
         b.firstChild.alt = "";
         b.lastChild.textContent = it.name;
+        langWalk(b, curLang==="bn");
         b.setAttribute("aria-label","Show " + it.name);
       });
       bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run");
@@ -2182,6 +2201,7 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
     PRODUCTS.forEach(function(p){ if(SHOP_HIDE.indexOf(p.id) < 0){ var g = SHOP_GROUP_OF[p.id]; if(g && groups.indexOf(g) < 0) groups.push(g); } });
     ["All"].concat(groups).forEach(function(c){
       var chip = el("button","chip"+(c===currentShopFilter ? " active" : ""), c);
+      chip.dataset.cat = c;
       chip.addEventListener("click", function(){ setShopFilter(c); });
       chips.appendChild(chip);
     });
@@ -2191,7 +2211,7 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
   }
   function setShopFilter(c){
     currentShopFilter = c;
-    document.querySelectorAll("#shopFilters .chip").forEach(function(ch){ ch.classList.toggle("active", ch.textContent===c); });
+    document.querySelectorAll("#shopFilters .chip").forEach(function(ch){ ch.classList.toggle("active", ch.dataset.cat===c); });
     renderShopGrid();
   }
   function renderShopGrid(){
@@ -2206,8 +2226,8 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
     else if(shopSort === "low" || shopSort === "high"){
       items.sort(function(a,b){ var x = a.from == null ? 1e12 : a.from, y = b.from == null ? 1e12 : b.from; return shopSort === "low" ? x-y : (b.from == null ? -1 : 0) || y-x; });
     }
-    document.getElementById("shopCount").textContent = items.length+" product"+(items.length === 1 ? "" : "s");
-    if(!items.length){ grid.innerHTML = '<p class="shop-empty">No products match your search.</p>'; return; }
+    document.getElementById("shopCount").textContent = (curLang==="bn") ? bnDigits(items.length)+"টি পণ্য" : items.length+" product"+(items.length === 1 ? "" : "s");
+    if(!items.length){ grid.innerHTML = '<p class="shop-empty">No products match your search.</p>'; langWalk(grid, curLang==="bn"); return; }
     items.forEach(function(p){
       var card = el("div","p-card");
       var img = shopImg(p);
@@ -2221,6 +2241,7 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
       card.addEventListener("click", function(e){ if(e.target.closest(".p-order")) return; openConfigFor(p.id); });
       grid.appendChild(card);
     });
+    langWalk(grid, curLang==="bn");
   }
   function materialKind(m){
     if(m==="Aluminium") return "aluminium";
@@ -2403,9 +2424,10 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
     var filters = document.getElementById("galFilters");
     GAL_CATS.forEach(function(c){
       var chip = el("button","chip"+(c===currentGalFilter?" active":""), c);
+      chip.dataset.cat = c;
       chip.addEventListener("click", function(){
         currentGalFilter = c;
-        document.querySelectorAll("#galFilters .chip").forEach(function(ch){ ch.classList.toggle("active", ch.textContent===c); });
+        document.querySelectorAll("#galFilters .chip").forEach(function(ch){ ch.classList.toggle("active", ch.dataset.cat===c); });
         renderGalGrid();
       });
       filters.appendChild(chip);
@@ -2422,6 +2444,7 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
         tile.innerHTML = texturePanel(kinds[i%3]) + '<div class="cap">'+g.t+'</div>';
         grid.appendChild(tile);
       });
+    langWalk(grid, curLang==="bn");
   }
 
   /* ---------------- Map placeholder ---------------- */
@@ -4015,12 +4038,63 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
   /* ---------------- EN / বাংলা language switch ---------------- */
   var LANG_E = {"Home": "হোম", "Shop": "শপ", "Configure": "কনফিগার", "Projects": "প্রজেক্ট", "About": "আমাদের সম্পর্কে", "Contact": "যোগাযোগ", "Custom manufacturing · Netrakona, Bangladesh": "কাস্টম ম্যানুফ্যাকচারিং · নেত্রকোনা, বাংলাদেশ", "Made for": "আপনার জায়গার", "Your Space.": "জন্য তৈরি।", "We build to your needs, for your home, shop and office.": "আপনার ঘর, দোকান ও অফিসের জন্য প্রয়োজন অনুযায়ী তৈরি করি।", "Built for your space, to your needs.": "আপনার জায়গার জন্য, আপনার প্রয়োজন অনুযায়ী তৈরি।", "Neloy Enterprise manufactures custom aluminium, glass": "নীলয় এন্টারপ্রাইজ আধুনিক ঘর, দোকান ও অফিসের জন্য কাস্টম অ্যালুমিনিয়াম, গ্লাস ও বোর্ডের পণ্য তৈরি করে — আপনার মাপ অনুযায়ী, রেডিমেড নয়।", "Start Designing": "ডিজাইন শুরু করুন", "View Products": "পণ্য দেখুন", "WhatsApp Us": "হোয়াটসঅ্যাপে মেসেজ করুন", "Custom-made for homes & shops": "ঘর ও দোকানের জন্য কাস্টম তৈরি", "Built in Netrakona workshop": "নেত্রকোনার নিজস্ব ওয়ার্কশপে তৈরি", "Direct WhatsApp quoting": "সরাসরি হোয়াটসঅ্যাপে দাম জানা", "Product categories": "পণ্যের ধরন", "Spaces we serve": "যে জায়গার জন্য কাজ করি", "Workshop, custom-built": "ওয়ার্কশপ, কাস্টম তৈরি", "Glass & Aluminium Doors and Windows": "গ্লাস ও অ্যালুমিনিয়ামের দরজা-জানালা", "Custom sizes, sliding & fixed": "কাস্টম মাপ, স্লাইডিং ও ফিক্সড", "Customize →": "কাস্টমাইজ করুন →", "Glass & Aluminium Showcase": "গ্লাস ও অ্যালুমিনিয়াম শোকেস", "Framed glass display case": "ফ্রেমসহ গ্লাসের ডিসপ্লে কেস", "Melamine Board Showcase": "মেলামাইন বোর্ড শোকেস", "Closed-look board display case": "বন্ধ ধাঁচের বোর্ড ডিসপ্লে কেস", "Melamine Board Bookshelf": "মেলামাইন বোর্ড বুকশেলফ", "Open compartments for books & décor": "বই ও সাজসজ্জার জন্য খোলা খোপ", "✎ Customizable": "✎ কাস্টমাইজযোগ্য", "What we manufacture": "আমরা যা তৈরি করি", "Built for homes, shops and offices": "ঘর, দোকান ও অফিসের জন্য তৈরি", "Every product is custom-made for your exact opening": "প্রতিটি পণ্য আপনার দরজা-জানালার মাপ, দেওয়ালের জায়গা, পছন্দের উপাদান ও ফিনিশ অনুযায়ী তৈরি।", "Windows": "জানালা", "Custom aluminium sliding windows and glass windows.": "কাস্টম অ্যালুমিনিয়াম স্লাইডিং জানালা ও গ্লাসের জানালা।", "Explore": "দেখুন", "Doors": "দরজা", "Aluminium + glass doors and sliding doors.": "অ্যালুমিনিয়াম ও গ্লাসের দরজা এবং স্লাইডিং দরজা।", "Glass & Mirror": "গ্লাস ও আয়না", "Glass work, mirrors, decorative glass and custom solutions.": "গ্লাসের কাজ, আয়না, ডেকোরেটিভ গ্লাস ও কাস্টম সমাধান।", "Partitions": "পার্টিশন", "Aluminium and glass partitions for homes, shops and offices.": "ঘর, দোকান ও অফিসের জন্য অ্যালুমিনিয়াম ও গ্লাসের পার্টিশন।", "Storage & Shelves": "স্টোরেজ ও শেলফ", "Bookshelves, corner shelves, wall shelves and custom storage.": "বুকশেলফ, কর্নার শেলফ, দেওয়ালের শেলফ ও কাস্টম স্টোরেজ।", "Board Furniture": "বোর্ড ফার্নিচার", "Custom melamine-board, hardboard and chipboard products.": "কাস্টম মেলামাইন বোর্ড, হার্ডবোর্ড ও চিপবোর্ডের পণ্য।", "Shop Decoration": "দোকান সাজসজ্জা", "Small shop interiors, display shelves, counters and decoration.": "ছোট দোকানের ইন্টেরিয়র, ডিসপ্লে শেলফ, কাউন্টার ও সাজসজ্জা।", "Office Decoration": "অফিস সাজসজ্জা", "Partitions, shelves, storage and functional office decoration.": "পার্টিশন, শেলফ, স্টোরেজ ও কার্যকর অফিস সাজসজ্জা।", "Made-to-measure": "মাপমতো তৈরি", "Start with a product": "একটি পণ্য দিয়ে শুরু করুন", "Choose one of our most-requested custom products": "আমাদের সবচেয়ে বেশি চাওয়া পণ্যগুলোর একটি বেছে নিয়ে কনফিগার শুরু করুন।", "✎ Made-to-measure": "✎ মাপমতো তৈরি", "Start Now": "এখনই শুরু করুন", "Why customers choose us": "কেন গ্রাহকরা আমাদের বেছে নেন", "Smart, practical manufacturing for everyday spaces": "প্রতিদিনের জায়গার জন্য স্মার্ট ও ব্যবহারিক তৈরি", "Neloy Enterprise focuses on custom-built products": "নীলয় এন্টারপ্রাইজ বাস্তব প্রয়োজন মেটানো কাস্টম পণ্যে মনোযোগ দেয় — সাধারণ রেডিমেড ফিটিং নয়।", "Exact size, exact fit": "ঠিক মাপ, ঠিক ফিট", "Every product is made around your wall opening": "প্রতিটি পণ্য আপনার দেওয়ালের ফাঁক, ঘরের মাপ ও ব্যবহারের প্রয়োজন অনুযায়ী তৈরি।", "One workshop, many solutions": "একটি ওয়ার্কশপ, অনেক সমাধান", "From windows and doors to shelves, partitions": "জানালা-দরজা থেকে শেলফ, পার্টিশন ও বোর্ড ফার্নিচার — সবই এক ছাদের নিচে।", "Fast, direct quoting": "দ্রুত, সরাসরি দাম জানা", "Send your dimensions on WhatsApp and we respond": "হোয়াটসঅ্যাপে মাপ পাঠান, আমরা বাস্তব পরামর্শ ও দাম জানাব।", "Need a custom solution for your home, shop or office?": "ঘর, দোকান বা অফিসের জন্য কাস্টম সমাধান দরকার?", "Tell us your dimensions and we": "আপনার মাপ জানান, সঠিক পণ্য তৈরিতে আমরা সাহায্য করব।", "Request a Quote": "দাম জানতে চাই", "Where it goes": "কোথায় ব্যবহার হয়", "Home, Shop & Office Decoration": "ঘর, দোকান ও অফিস সাজসজ্জা", "One workshop for every space: homes, shops and offices": "প্রতিটি জায়গার জন্য একটি ওয়ার্কশপ: ঘর, দোকান ও অফিস, আপনার ঠিক মাপে তৈরি।", "Home Decoration": "ঘর সাজসজ্জা", "Modern products for bedrooms, living rooms": "শোবার ঘর, বসার ঘর, রান্নাঘর, পড়ার জায়গা ও বাড়ির অন্যান্য অংশের জন্য আধুনিক পণ্য — আপনার ঘরের মাপে তৈরি।", "Practical, attractive products for shop fronts": "দোকানের সামনের অংশ, ডিসপ্লে, কাউন্টার ও স্টোরেজের জন্য ব্যবহারিক ও সুন্দর পণ্য, যা প্রতিদিনের ব্যবহারে টেকে।", "Office": "অফিস", "Professional partitions, shelves, storage and workspace": "কার্যকর অফিসের জন্য পেশাদার পার্টিশন, শেলফ, স্টোরেজ ও কর্মক্ষেত্রের সমাধান।", "How it works": "কীভাবে কাজ করে", "From idea to installation, in four steps": "ধারণা থেকে ইনস্টলেশন, চার ধাপে", "Choose": "বেছে নিন", "Choose the product category you need": "আপনার প্রয়োজনীয় পণ্যের ধরন বেছে নিন — জানালা, দরজা, পার্টিশন, শেলফ বা অন্য কাস্টম কিছু।", "Customize": "কাস্টমাইজ করুন", "Give us dimensions, material and preferred style": "মাপ, উপাদান ও পছন্দের স্টাইল জানান — এখানে অথবা হোয়াটসঅ্যাপে।", "We Manufacture": "আমরা তৈরি করি", "Neloy Enterprise manufactures the product in our Netrakona": "নীলয় এন্টারপ্রাইজ নেত্রকোনার ওয়ার্কশপে আপনার চাহিদা অনুযায়ী পণ্য তৈরি করে।", "Delivery & Installation": "ডেলিভারি ও ইনস্টলেশন", "We deliver and install where available": "যেখানে সম্ভব আমরা পৌঁছে দিয়ে লাগিয়ে দিই এবং ব্যবহারের উপযোগী করে বুঝিয়ে দিই।", "Why Neloy Enterprise": "কেন নীলয় এন্টারপ্রাইজ", "Built around what you actually need": "আপনার আসল প্রয়োজন ঘিরেই তৈরি", "Custom Made": "কাস্টম তৈরি", "Products are made according to your requirements": "পণ্য তৈরি হয় আপনার চাহিদা অনুযায়ী, নির্দিষ্ট ক্যাটালগ থেকে নয়।", "Multiple Materials": "একাধিক উপাদান", "Aluminium, glass, mirror and board materials, combined": "প্রকল্পের প্রয়োজনে অ্যালুমিনিয়াম, গ্লাস, আয়না ও বোর্ড একসাথে ব্যবহার।", "Local Manufacturing": "স্থানীয় উৎপাদন", "Designed and manufactured in Bangladesh": "বাংলাদেশের ঘর ও দোকানের জন্য বাংলাদেশেই ডিজাইন ও তৈরি।", "Practical Design": "ব্যবহারিক ডিজাইন", "Beautiful products that are also useful": "সুন্দর পণ্য, যা কাজেও লাগে, টেকসই এবং রক্ষণাবেক্ষণে সহজ।", "One Workshop, Many Solutions": "একটি ওয়ার্কশপ, অনেক সমাধান", "Home, shop and office products from a single manufacturer.": "এক প্রস্তুতকারকের কাছ থেকে ঘর, দোকান ও অফিসের পণ্য।", "Our current product catalogue": "আমাদের বর্তমান পণ্যের তালিকা", "A starting-point catalogue of what we manufacture": "আমরা যা সবচেয়ে বেশি তৈরি করি তার একটি তালিকা। প্রতিটি পণ্য কাস্টম অর্ডারে তৈরি — একটি বেছে নিয়ে আপনার জায়গার জন্য কনফিগার করুন।", "All": "সব", "View & Configure": "দেখুন ও কনফিগার করুন", "Aluminium Sliding Window": "অ্যালুমিনিয়াম স্লাইডিং জানালা", "A smooth-running aluminium frame sliding window": "পরিষ্কার বা টিন্টেড গ্লাসসহ মসৃণভাবে চলা অ্যালুমিনিয়াম ফ্রেমের স্লাইডিং জানালা, আপনার মাপে তৈরি।", "Aluminium Glass Door": "অ্যালুমিনিয়াম গ্লাস দরজা", "A framed aluminium door with tempered glass": "টেম্পারড গ্লাসসহ ফ্রেমযুক্ত অ্যালুমিনিয়াম দরজা — মূল প্রবেশদ্বার, বারান্দা ও দোকানের সামনের জন্য উপযোগী।", "Sliding Door": "স্লাইডিং দরজা", "Space-saving sliding door for shop fronts": "দোকানের সামনে ও পার্টিশন করা ঘরের জন্য জায়গা বাঁচানো স্লাইডিং দরজা, অ্যালুমিনিয়াম ও গ্লাসে।", "Glass Partition": "গ্লাস পার্টিশন", "Aluminium-framed glass partition for offices and shops": "আলো না হারিয়ে জায়গা ভাগ করতে অফিস ও দোকানের জন্য অ্যালুমিনিয়াম ফ্রেমের গ্লাস পার্টিশন।", "Custom Mirror": "কাস্টম আয়না", "Cut-to-size mirror for bedrooms, salons": "শোবার ঘর, সেলুন ও দোকানের ভেতরের জন্য মাপমতো কাটা আয়না, চাইলে এজ পলিশ ও ফ্রেমসহ।", "Bookshelf": "বুকশেলফ", "Custom melamine-board bookshelf sized to your wall": "আপনার দেওয়াল বা কোণের মাপে মেলামাইন বোর্ডের বুকশেলফ, নানা ফিনিশে।", "Corner Shelf": "কর্নার শেলফ", "A practical corner shelving unit for homes and shops": "ঘর ও দোকানের জন্য ব্যবহারিক কর্নার শেলফ, আপনার কোণের ঠিক কোণে বোর্ড দিয়ে তৈরি।", "Study Table with Hutch": "হাচসহ স্টাডি টেবিল", "A two-part study/office table": "দুই অংশের স্টাডি/অফিস টেবিল: ড্রয়ার ও সাইড প্যানেলসহ নিচের ডেস্ক, উপরে খোলা শেলফের হাচ। আপনার উচ্চতা ও প্রস্থে তৈরি।", "Custom Melamine Board Furniture": "কাস্টম মেলামাইন বোর্ড ফার্নিচার", "Cabinets, counters and storage units built from melamine": "আপনার ঘরের প্রয়োজনমতো যেকোনো ডিজাইনে মেলামাইন বোর্ডের ক্যাবিনেট, কাউন্টার ও স্টোরেজ।", "Bespoke products, step by step": "ধাপে ধাপে নিজের মতো পণ্য", "Pick a product type to start designing": "ডিজাইন শুরু করতে একটি পণ্যের ধরন বেছে নিন — লাইভ দাম সহ, আগে শপ ঘুরে দেখার দরকার নেই।", "A look at our work": "আমাদের কাজের কিছু নমুনা", "These tiles are placeholders standing in for real": "এগুলো আসল প্রজেক্টের ছবির জায়গায় অস্থায়ী ছবি; চূড়ান্ত গ্যালারি এভাবেই সাজানো হবে।", "Glass": "গ্লাস", "Mirror": "আয়না", "Shelves": "শেলফ", "Aluminium partition — shop front, Netrakona": "অ্যালুমিনিয়াম পার্টিশন — দোকানের সামনে, নেত্রকোনা", "Sliding window installation, residential": "স্লাইডিং জানালা ইনস্টলেশন, বাসাবাড়ি", "Glass door, retail counter": "গ্লাস দরজা, খুচরা কাউন্টার", "Custom mirror wall, salon": "কাস্টম আয়নার দেওয়াল, সেলুন", "Melamine board bookshelf, study room": "মেলামাইন বোর্ড বুকশেলফ, পড়ার ঘর", "Office glass partition": "অফিসের গ্লাস পার্টিশন", "Corner shelf, living room": "কর্নার শেলফ, বসার ঘর", "Aluminium sliding door, balcony": "অ্যালুমিনিয়াম স্লাইডিং দরজা, বারান্দা", "Neloy Enterprise is a manufacturer, not a marketplace": "নীলয় এন্টারপ্রাইজ একটি প্রস্তুতকারক, মার্কেটপ্লেস নয়", "Neloy Enterprise is a Bangladesh-based manufacturing": "নীলয় এন্টারপ্রাইজ বাংলাদেশভিত্তিক একটি প্রস্তুতকারক ও কাস্টম-ডিজাইন প্রতিষ্ঠান, যা আধুনিক ঘর, দোকান ও অফিসের জন্য ব্যবহারিক পণ্যে মনোযোগ দেয়।", "We combine aluminium, glass, mirror and board materials": "আমরা অ্যালুমিনিয়াম, গ্লাস, আয়না ও বোর্ড একসাথে ব্যবহার করে গ্রাহকের জায়গা, চাহিদা ও বাজেটের সাথে মানানসই পণ্য তৈরি করি — নেত্রকোনা ও আশপাশের গ্রাহকদের জন্য নিজস্ব ওয়ার্কশপে।", "Materials we work with": "যে উপাদান নিয়ে কাজ করি", "Spaces we build for": "যে জায়গার জন্য তৈরি করি", "Tell us what you need built": "কী তৈরি করাতে চান জানান", "Reach out directly, or send your dimensions": "সরাসরি যোগাযোগ করুন, অথবা ফর্মের মাধ্যমে মাপ ও চাহিদা পাঠান।", "Workshop & Address": "ওয়ার্কশপ ও ঠিকানা", "Netrakona Sadar, Dakshin Bishiuara, Netrakona, Bangladesh": "নেত্রকোনা সদর, দক্ষিণ বিশিউড়া, নেত্রকোনা, বাংলাদেশ", "Call / WhatsApp": "কল / হোয়াটসঅ্যাপ", "Call Now": "এখনই কল করুন", "Netrakona Sadar, Dakshin Bishiuara — interactive map coming soon": "নেত্রকোনা সদর, দক্ষিণ বিশিউড়া — ইন্টারেক্টিভ ম্যাপ শীঘ্রই আসছে", "Name": "নাম", "Phone": "ফোন", "What do you need built?": "কী তৈরি করাতে চান?", "Send to WhatsApp": "হোয়াটসঅ্যাপে পাঠান", "Netrakona Sadar, Dakshin Bishiuara, Netrakona, Bangladesh · ": "নেত্রকোনা সদর, দক্ষিণ বিশিউড়া, নেত্রকোনা, বাংলাদেশ · ০১৭২২৮৮৪৪৯৬ · অ্যালুমিনিয়াম, গ্লাস, আয়না ও বোর্ডে কাস্টম ম্যানুফ্যাকচারিং।"};
   var LANG_P = [["Custom manufacturing · Netrakona, Bangladesh", "কাস্টম ম্যানুফ্যাকচারিং · নেত্রকোনা, বাংলাদেশ"], ["We build to your needs, for your home, shop and office.", "আপনার ঘর, দোকান ও অফিসের জন্য প্রয়োজন অনুযায়ী তৈরি করি।"], ["Built for your space, to your needs.", "আপনার জায়গার জন্য, আপনার প্রয়োজন অনুযায়ী তৈরি।"], ["Neloy Enterprise manufactures custom aluminium, glass", "নীলয় এন্টারপ্রাইজ আধুনিক ঘর, দোকান ও অফিসের জন্য কাস্টম অ্যালুমিনিয়াম, গ্লাস ও বোর্ডের পণ্য তৈরি করে — আপনার মাপ অনুযায়ী, রেডিমেড নয়।"], ["Custom-made for homes & shops", "ঘর ও দোকানের জন্য কাস্টম তৈরি"], ["Glass & Aluminium Doors and Windows", "গ্লাস ও অ্যালুমিনিয়ামের দরজা-জানালা"], ["Custom sizes, sliding & fixed", "কাস্টম মাপ, স্লাইডিং ও ফিক্সড"], ["Closed-look board display case", "বন্ধ ধাঁচের বোর্ড ডিসপ্লে কেস"], ["Open compartments for books & décor", "বই ও সাজসজ্জার জন্য খোলা খোপ"], ["Built for homes, shops and offices", "ঘর, দোকান ও অফিসের জন্য তৈরি"], ["Every product is custom-made for your exact opening", "প্রতিটি পণ্য আপনার দরজা-জানালার মাপ, দেওয়ালের জায়গা, পছন্দের উপাদান ও ফিনিশ অনুযায়ী তৈরি।"], ["Custom aluminium sliding windows and glass windows.", "কাস্টম অ্যালুমিনিয়াম স্লাইডিং জানালা ও গ্লাসের জানালা।"], ["Aluminium + glass doors and sliding doors.", "অ্যালুমিনিয়াম ও গ্লাসের দরজা এবং স্লাইডিং দরজা।"], ["Glass work, mirrors, decorative glass and custom solutions.", "গ্লাসের কাজ, আয়না, ডেকোরেটিভ গ্লাস ও কাস্টম সমাধান।"], ["Aluminium and glass partitions for homes, shops and offices.", "ঘর, দোকান ও অফিসের জন্য অ্যালুমিনিয়াম ও গ্লাসের পার্টিশন।"], ["Bookshelves, corner shelves, wall shelves and custom storage.", "বুকশেলফ, কর্নার শেলফ, দেওয়ালের শেলফ ও কাস্টম স্টোরেজ।"], ["Custom melamine-board, hardboard and chipboard products.", "কাস্টম মেলামাইন বোর্ড, হার্ডবোর্ড ও চিপবোর্ডের পণ্য।"], ["Small shop interiors, display shelves, counters and decoration.", "ছোট দোকানের ইন্টেরিয়র, ডিসপ্লে শেলফ, কাউন্টার ও সাজসজ্জা।"], ["Partitions, shelves, storage and functional office decoration.", "পার্টিশন, শেলফ, স্টোরেজ ও কার্যকর অফিস সাজসজ্জা।"], ["Choose one of our most-requested custom products", "আমাদের সবচেয়ে বেশি চাওয়া পণ্যগুলোর একটি বেছে নিয়ে কনফিগার শুরু করুন।"], ["Smart, practical manufacturing for everyday spaces", "প্রতিদিনের জায়গার জন্য স্মার্ট ও ব্যবহারিক তৈরি"], ["Neloy Enterprise focuses on custom-built products", "নীলয় এন্টারপ্রাইজ বাস্তব প্রয়োজন মেটানো কাস্টম পণ্যে মনোযোগ দেয় — সাধারণ রেডিমেড ফিটিং নয়।"], ["Every product is made around your wall opening", "প্রতিটি পণ্য আপনার দেওয়ালের ফাঁক, ঘরের মাপ ও ব্যবহারের প্রয়োজন অনুযায়ী তৈরি।"], ["One workshop, many solutions", "একটি ওয়ার্কশপ, অনেক সমাধান"], ["From windows and doors to shelves, partitions", "জানালা-দরজা থেকে শেলফ, পার্টিশন ও বোর্ড ফার্নিচার — সবই এক ছাদের নিচে।"], ["Send your dimensions on WhatsApp and we respond", "হোয়াটসঅ্যাপে মাপ পাঠান, আমরা বাস্তব পরামর্শ ও দাম জানাব।"], ["Need a custom solution for your home, shop or office?", "ঘর, দোকান বা অফিসের জন্য কাস্টম সমাধান দরকার?"], ["Tell us your dimensions and we", "আপনার মাপ জানান, সঠিক পণ্য তৈরিতে আমরা সাহায্য করব।"], ["Home, Shop & Office Decoration", "ঘর, দোকান ও অফিস সাজসজ্জা"], ["One workshop for every space: homes, shops and offices", "প্রতিটি জায়গার জন্য একটি ওয়ার্কশপ: ঘর, দোকান ও অফিস, আপনার ঠিক মাপে তৈরি।"], ["Modern products for bedrooms, living rooms", "শোবার ঘর, বসার ঘর, রান্নাঘর, পড়ার জায়গা ও বাড়ির অন্যান্য অংশের জন্য আধুনিক পণ্য — আপনার ঘরের মাপে তৈরি।"], ["Practical, attractive products for shop fronts", "দোকানের সামনের অংশ, ডিসপ্লে, কাউন্টার ও স্টোরেজের জন্য ব্যবহারিক ও সুন্দর পণ্য, যা প্রতিদিনের ব্যবহারে টেকে।"], ["Professional partitions, shelves, storage and workspace", "কার্যকর অফিসের জন্য পেশাদার পার্টিশন, শেলফ, স্টোরেজ ও কর্মক্ষেত্রের সমাধান।"], ["From idea to installation, in four steps", "ধারণা থেকে ইনস্টলেশন, চার ধাপে"], ["Choose the product category you need", "আপনার প্রয়োজনীয় পণ্যের ধরন বেছে নিন — জানালা, দরজা, পার্টিশন, শেলফ বা অন্য কাস্টম কিছু।"], ["Give us dimensions, material and preferred style", "মাপ, উপাদান ও পছন্দের স্টাইল জানান — এখানে অথবা হোয়াটসঅ্যাপে।"], ["Neloy Enterprise manufactures the product in our Netrakona", "নীলয় এন্টারপ্রাইজ নেত্রকোনার ওয়ার্কশপে আপনার চাহিদা অনুযায়ী পণ্য তৈরি করে।"], ["We deliver and install where available", "যেখানে সম্ভব আমরা পৌঁছে দিয়ে লাগিয়ে দিই এবং ব্যবহারের উপযোগী করে বুঝিয়ে দিই।"], ["Built around what you actually need", "আপনার আসল প্রয়োজন ঘিরেই তৈরি"], ["Products are made according to your requirements", "পণ্য তৈরি হয় আপনার চাহিদা অনুযায়ী, নির্দিষ্ট ক্যাটালগ থেকে নয়।"], ["Aluminium, glass, mirror and board materials, combined", "প্রকল্পের প্রয়োজনে অ্যালুমিনিয়াম, গ্লাস, আয়না ও বোর্ড একসাথে ব্যবহার।"], ["Designed and manufactured in Bangladesh", "বাংলাদেশের ঘর ও দোকানের জন্য বাংলাদেশেই ডিজাইন ও তৈরি।"], ["Beautiful products that are also useful", "সুন্দর পণ্য, যা কাজেও লাগে, টেকসই এবং রক্ষণাবেক্ষণে সহজ।"], ["One Workshop, Many Solutions", "একটি ওয়ার্কশপ, অনেক সমাধান"], ["Home, shop and office products from a single manufacturer.", "এক প্রস্তুতকারকের কাছ থেকে ঘর, দোকান ও অফিসের পণ্য।"], ["Our current product catalogue", "আমাদের বর্তমান পণ্যের তালিকা"], ["A starting-point catalogue of what we manufacture", "আমরা যা সবচেয়ে বেশি তৈরি করি তার একটি তালিকা। প্রতিটি পণ্য কাস্টম অর্ডারে তৈরি — একটি বেছে নিয়ে আপনার জায়গার জন্য কনফিগার করুন।"], ["A smooth-running aluminium frame sliding window", "পরিষ্কার বা টিন্টেড গ্লাসসহ মসৃণভাবে চলা অ্যালুমিনিয়াম ফ্রেমের স্লাইডিং জানালা, আপনার মাপে তৈরি।"], ["A framed aluminium door with tempered glass", "টেম্পারড গ্লাসসহ ফ্রেমযুক্ত অ্যালুমিনিয়াম দরজা — মূল প্রবেশদ্বার, বারান্দা ও দোকানের সামনের জন্য উপযোগী।"], ["Space-saving sliding door for shop fronts", "দোকানের সামনে ও পার্টিশন করা ঘরের জন্য জায়গা বাঁচানো স্লাইডিং দরজা, অ্যালুমিনিয়াম ও গ্লাসে।"], ["Aluminium-framed glass partition for offices and shops", "আলো না হারিয়ে জায়গা ভাগ করতে অফিস ও দোকানের জন্য অ্যালুমিনিয়াম ফ্রেমের গ্লাস পার্টিশন।"], ["Cut-to-size mirror for bedrooms, salons", "শোবার ঘর, সেলুন ও দোকানের ভেতরের জন্য মাপমতো কাটা আয়না, চাইলে এজ পলিশ ও ফ্রেমসহ।"], ["Custom melamine-board bookshelf sized to your wall", "আপনার দেওয়াল বা কোণের মাপে মেলামাইন বোর্ডের বুকশেলফ, নানা ফিনিশে।"], ["A practical corner shelving unit for homes and shops", "ঘর ও দোকানের জন্য ব্যবহারিক কর্নার শেলফ, আপনার কোণের ঠিক কোণে বোর্ড দিয়ে তৈরি।"], ["A two-part study/office table", "দুই অংশের স্টাডি/অফিস টেবিল: ড্রয়ার ও সাইড প্যানেলসহ নিচের ডেস্ক, উপরে খোলা শেলফের হাচ। আপনার উচ্চতা ও প্রস্থে তৈরি।"], ["Custom Melamine Board Furniture", "কাস্টম মেলামাইন বোর্ড ফার্নিচার"], ["Cabinets, counters and storage units built from melamine", "আপনার ঘরের প্রয়োজনমতো যেকোনো ডিজাইনে মেলামাইন বোর্ডের ক্যাবিনেট, কাউন্টার ও স্টোরেজ।"], ["Bespoke products, step by step", "ধাপে ধাপে নিজের মতো পণ্য"], ["Pick a product type to start designing", "ডিজাইন শুরু করতে একটি পণ্যের ধরন বেছে নিন — লাইভ দাম সহ, আগে শপ ঘুরে দেখার দরকার নেই।"], ["These tiles are placeholders standing in for real", "এগুলো আসল প্রজেক্টের ছবির জায়গায় অস্থায়ী ছবি; চূড়ান্ত গ্যালারি এভাবেই সাজানো হবে।"], ["Aluminium partition — shop front, Netrakona", "অ্যালুমিনিয়াম পার্টিশন — দোকানের সামনে, নেত্রকোনা"], ["Sliding window installation, residential", "স্লাইডিং জানালা ইনস্টলেশন, বাসাবাড়ি"], ["Melamine board bookshelf, study room", "মেলামাইন বোর্ড বুকশেলফ, পড়ার ঘর"], ["Aluminium sliding door, balcony", "অ্যালুমিনিয়াম স্লাইডিং দরজা, বারান্দা"], ["Neloy Enterprise is a manufacturer, not a marketplace", "নীলয় এন্টারপ্রাইজ একটি প্রস্তুতকারক, মার্কেটপ্লেস নয়"], ["Neloy Enterprise is a Bangladesh-based manufacturing", "নীলয় এন্টারপ্রাইজ বাংলাদেশভিত্তিক একটি প্রস্তুতকারক ও কাস্টম-ডিজাইন প্রতিষ্ঠান, যা আধুনিক ঘর, দোকান ও অফিসের জন্য ব্যবহারিক পণ্যে মনোযোগ দেয়।"], ["We combine aluminium, glass, mirror and board materials", "আমরা অ্যালুমিনিয়াম, গ্লাস, আয়না ও বোর্ড একসাথে ব্যবহার করে গ্রাহকের জায়গা, চাহিদা ও বাজেটের সাথে মানানসই পণ্য তৈরি করি — নেত্রকোনা ও আশপাশের গ্রাহকদের জন্য নিজস্ব ওয়ার্কশপে।"], ["Reach out directly, or send your dimensions", "সরাসরি যোগাযোগ করুন, অথবা ফর্মের মাধ্যমে মাপ ও চাহিদা পাঠান।"], ["Netrakona Sadar, Dakshin Bishiuara, Netrakona, Bangladesh", "নেত্রকোনা সদর, দক্ষিণ বিশিউড়া, নেত্রকোনা, বাংলাদেশ"], ["Netrakona Sadar, Dakshin Bishiuara — interactive map coming soon", "নেত্রকোনা সদর, দক্ষিণ বিশিউড়া — ইন্টারেক্টিভ ম্যাপ শীঘ্রই আসছে"], ["Netrakona Sadar, Dakshin Bishiuara, Netrakona, Bangladesh · ", "নেত্রকোনা সদর, দক্ষিণ বিশিউড়া, নেত্রকোনা, বাংলাদেশ · ০১৭২২৮৮৪৪৯৬ · অ্যালুমিনিয়াম, গ্লাস, আয়না ও বোর্ডে কাস্টম ম্যানুফ্যাকচারিং।"]];
-  var LANG_PH = {"Your name": "আপনার নাম", "e.g. 2 aluminium sliding windows, approx 4ft x 5ft, for a shop front": "যেমন: দোকানের সামনের জন্য প্রায় ৪ ফুট × ৫ ফুটের ২টি অ্যালুমিনিয়াম স্লাইডিং জানালা"};
+  var LANG_PH = {"Your name": "আপনার নাম", "e.g. 2 aluminium sliding windows, approx 4ft x 5ft, for a shop front": "যেমন: দোকানের সামনের জন্য প্রায় ৪ ফুট × ৫ ফুটের ২টি অ্যালুমিনিয়াম স্লাইডিং জানালা", "Search windows, doors…": "জানালা, দরজা খুঁজুন…", "Search products": "পণ্য খুঁজুন", "Width (ft)": "প্রস্থ (ফুট)", "Height (ft)": "উচ্চতা (ফুট)", "Room width (ft)": "ঘরের প্রস্থ (ফুট)", "Room length (ft)": "ঘরের দৈর্ঘ্য (ফুট)"};
+  /* Exact-match dictionary for the rest of the site (checked before the prefix list below) */
+  var LANG_X = {
+    "Everything for Your Home": "আপনার ঘরের সবকিছু",
+    "Search": "খুঁজুন",
+    "Popular:": "জনপ্রিয়:",
+    "\"Let every space inspire you to live your best life.\"": "\"প্রতিটি জায়গা আপনাকে সুন্দরভাবে বাঁচতে অনুপ্রাণিত করুক।\"",
+    "Bring your ideas to life with bold, beautiful spaces that feel uniquely yours. From standout decor to complete interior transformations, we create places that make you feel at home the moment you walk in.": "আপনার কল্পনাকে বাস্তবে রূপ দিন — এমন সুন্দর ও নিজস্ব জায়গা, যা শুধু আপনার। সাজসজ্জা থেকে শুরু করে সম্পূর্ণ ইন্টেরিয়র রূপান্তর — আমরা এমন পরিবেশ তৈরি করি, যেখানে ঢুকলেই মনে হবে এটাই আপনার নিজের ঘর।",
+    "The Art of Living": "জীবনযাপনের শিল্প",
+    "Transforming Spaces into Sanctuaries": "জায়গাকে প্রশান্তির আশ্রয়ে পরিণত করুন",
+    "Glass & Aluminium": "গ্লাস ও অ্যালুমিনিয়াম",
+    "Showcases & Furniture": "শোকেস ও ফার্নিচার",
+    "Home Decor": "হোম ডেকোর",
+    "Ceiling": "সিলিং",
+    "Showcase": "শোকেস",
+    "Cabinet": "ক্যাবিনেট",
+    "Counter": "কাউন্টার",
+    "Table": "টেবিল",
+    "Bedside Table": "বেডসাইড টেবিল",
+    "Wall Decor": "ওয়াল ডেকোর",
+    "Aquarium": "অ্যাকুরিয়াম",
+    "Home / Shop": "হোম / শপ",
+    "Ready-to-order products, made to your size in our Netrakona workshop.": "আমাদের নেত্রকোনা ওয়ার্কশপে আপনার মাপে তৈরি, প্রস্তুত অর্ডারের পণ্য।",
+    "Made to measure — configure these first": "আপনার মাপে তৈরি — আগে এগুলো কনফিগার করুন",
+    "Configure now →": "এখনই কনফিগার করুন →",
+    "Customise": "কাস্টমাইজ করুন",
+    "Order": "অর্ডার করুন",
+    "Price by size": "মাপ অনুযায়ী দাম",
+    "No products match your search.": "আপনার খোঁজার সাথে কোনো পণ্য মেলেনি।",
+    "Wall Mounted Shelf Unit": "দেওয়ালে লাগানো শেলফ ইউনিট",
+    "A wall-mounted shelf unit with open cubes and floating shelves in the middle. Made from melamine board in your chosen colours, sized to your wall.": "খোলা কিউব ও মাঝখানে ভাসমান শেলফসহ দেওয়ালে লাগানো শেলফ ইউনিট। আপনার পছন্দের রঙে মেলামাইন বোর্ড দিয়ে, আপনার দেওয়ালের মাপে তৈরি।",
+    "Showcase with glass doors above and drawers below, made from melamine board to your size.": "উপরে গ্লাসের দরজা ও নিচে ড্রয়ারসহ শোকেস, আপনার মাপে মেলামাইন বোর্ড দিয়ে তৈরি।",
+    "Melamine board cabinet with glass doors above and board doors below, in your colours and size.": "উপরে গ্লাসের দরজা ও নিচে বোর্ডের দরজাসহ মেলামাইন বোর্ড ক্যাবিনেট, আপনার পছন্দের রঙ ও মাপে।",
+    "Counter with drawers and doors for shops and offices, built from melamine board to your size.": "দোকান ও অফিসের জন্য ড্রয়ার ও দরজাসহ কাউন্টার, আপনার মাপে মেলামাইন বোর্ড দিয়ে তৈরি।",
+    "Slim bedside table with drawers, made from melamine board in the colour you choose.": "ড্রয়ারসহ চিকন বেডসাইড টেবিল, আপনার পছন্দের রঙে মেলামাইন বোর্ড দিয়ে তৈরি।",
+    "Glass Aquarium": "গ্লাস অ্যাকুরিয়াম",
+    "Glass aquarium tank with aluminium frame. Choose the size and glass thickness.": "অ্যালুমিনিয়াম ফ্রেমসহ গ্লাস অ্যাকুরিয়াম ট্যাংক। মাপ ও গ্লাসের পুরুত্ব বেছে নিন।",
+    "Shop Counter": "শপ কাউন্টার",
+    "Closed board counter with a glass display case on top, aluminium frame and glass shelves. Made to your size and colour.": "উপরে গ্লাসের ডিসপ্লে কেস, অ্যালুমিনিয়াম ফ্রেম ও গ্লাসের শেলফসহ বন্ধ বোর্ড কাউন্টার। আপনার মাপ ও রঙে তৈরি।",
+    "Blog": "ব্লগ",
+    "Notes on home, order and everyday living": "ঘর, অর্ডার ও দৈনন্দিন জীবন নিয়ে নোট",
+    "Simple ideas for a calmer, tidier home.": "শান্ত ও পরিপাটি ঘরের সহজ কিছু ভাবনা।",
+    "Home decor · Interior": "হোম ডেকোর · ইন্টেরিয়র",
+    "Space-saving · Storage": "জায়গা বাঁচানো · স্টোরেজ",
+    "Read article →": "আর্টিকেল পড়ুন →",
+    "WhatsApp": "হোয়াটসঅ্যাপ",
+    "Opening WhatsApp with your message…": "আপনার বার্তা নিয়ে হোয়াটসঅ্যাপ খোলা হচ্ছে…"
+  };
+  var LANG_OPT = {"featured": "সাজান: নির্বাচিত", "low": "দাম: কম থেকে বেশি", "high": "দাম: বেশি থেকে কম", "az": "নাম: A থেকে Z"};
+  var LANG_OPT_EN = {"featured": "Sort: Featured", "low": "Price: low to high", "high": "Price: high to low", "az": "Name: A to Z"};
+  function bnDigits(n){ return String(n).replace(/[0-9]/g, function(d){ return "০১২৩৪৫৬৭৮৯"[d]; }); }
   var curLang = "en";
   function bnFor(t){
     var k=t.replace(/\s+/g," ").trim(); if(!k) return null;
     if(LANG_E.hasOwnProperty(k)) return LANG_E[k];
-    var m=k.match(/^From \u09f3(.+)$/); if(m) return "\u09b6\u09c1\u09b0\u09c1 \u09f3"+m[1]+" \u09a5\u09c7\u0995\u09c7";
+    if(LANG_X.hasOwnProperty(k)) return LANG_X[k];
+    var m=k.match(/^From \u09f3(.+)$/); if(m) return "\u09b6\u09c1\u09b0\u09c1 \u09f3"+bnDigits(m[1])+" \u09a5\u09c7\u0995\u09c7";
     for(var i=0;i<LANG_P.length;i++){ if(k.indexOf(LANG_P[i][0])===0 && k.length>=LANG_P[i][0].length) return LANG_P[i][1]; }
     return null;
   }
@@ -4036,6 +4110,12 @@ var MKT_IMG_HOME = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
   function applyLang(l){
     curLang=l; var bn=l==="bn";
     document.documentElement.classList.toggle("lang-bn",bn); document.documentElement.lang=bn?"bn":"en";
+    /* Re-render dynamic grids in the new language before the text walk below */
+    try{ renderShopGrid(); }catch(e){}
+    try{ renderGalGrid(); }catch(e){}
+    try{
+      document.querySelectorAll("#shopSort option").forEach(function(o){ o.textContent = (bn ? LANG_OPT[o.value] : LANG_OPT_EN[o.value]) || o.textContent; });
+    }catch(e){}
     ["siteHeader"].forEach(function(id){ var h=document.getElementById(id); if(h) langWalk(h,bn); });
     langWalk(document.querySelector("main"),bn); var f=document.querySelector("footer"); if(f) langWalk(f,bn);
     document.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(function(i){ var o=i.__ph||(i.__ph=i.getAttribute("placeholder")); if(bn&&LANG_PH[o]) i.setAttribute("placeholder",LANG_PH[o]); else i.setAttribute("placeholder",o); });
